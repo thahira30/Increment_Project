@@ -33,6 +33,8 @@
             padding: 12px;
             margin: 15px 0;
             font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
         }
 
         button {
@@ -51,6 +53,7 @@
 
         .clear {
             background: #ddd;
+            color: black;
         }
 
         .result {
@@ -72,13 +75,14 @@
 
     <h2>Increment a Number</h2>
 
-    <form action="/increment" method="POST">
+    <form action="/increment" method="POST" id="incrementForm">
 
         <label>Enter a number</label>
 
         <input
             type="text"
             name="num"
+            id="numberInput"
             inputmode="numeric"
             placeholder="Enter number"
             value="{{ num if num is defined else '' }}"
@@ -91,23 +95,31 @@
             Increment
         </button>
 
-        <button class="clear" type="button"
-        onclick="window.location.href='/'">
+        <button class="clear" type="button" onclick="clearCalculator()">
             Clear
         </button>
 
     </form>
 
-    {% if result is defined %}
-        <h3>Result</h3>
-        <p class="result">{{ result }}</p>
-    {% endif %}
+    <div id="output">
+        {% if result is defined %}
+            <h3>Result</h3>
+            <p class="result">{{ result }}</p>
+        {% endif %}
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
 
 </div>
+
+<script>
+    function clearCalculator() {
+        document.getElementById("numberInput").value = "";
+        document.getElementById("output").innerHTML = "";
+    }
+</script>
 
 </body>
 </html>
