@@ -3,10 +3,13 @@
 <html>
 <head>
     <title>Increment Calculator</title>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: Arial, sans-serif;
@@ -30,17 +33,17 @@
             padding: 12px;
             margin: 15px 0;
             font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
         }
 
-        button, .clear {
-            display: inline-block;
+        button {
             padding: 12px 25px;
             margin: 8px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
             font-size: 16px;
-            text-decoration: none;
         }
 
         .increment {
@@ -59,15 +62,21 @@
             font-weight: bold;
             overflow-wrap: anywhere;
         }
+
+        .error {
+            color: red;
+        }
     </style>
 </head>
 
 <body>
+
 <div class="container">
 
     <h2>Increment a Number</h2>
 
     <form action="/increment" method="POST">
+
         <label>Enter a number</label>
 
         <input
@@ -75,6 +84,7 @@
             name="num"
             inputmode="numeric"
             placeholder="Enter number"
+            value="{{ num }}"
             required
         >
 
@@ -84,20 +94,23 @@
             Increment
         </button>
 
-        <a href="/" class="clear">
+        <button class="clear" type="button"
+                onclick="window.location.href='/'">
             Clear
-        </a>
+        </button>
+
     </form>
 
-    {% if result is defined %}
+    {% if result is not none %}
         <h3>Result</h3>
         <p class="result">{{ result }}</p>
     {% endif %}
 
     {% if error %}
-        <p style="color:red">{{ error }}</p>
+        <p class="error">{{ error }}</p>
     {% endif %}
 
 </div>
+
 </body>
 </html>

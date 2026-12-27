@@ -6,26 +6,28 @@ app = Flask(__name__)
 # Home page
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", num="", result=None, error=None)
 
 # Increment operation
 @app.route("/increment", methods=["POST"])
 def increment():
     try:
-        num = int(request.form["num"])
+        num = int(request.form.get("num", ""))
 
-        # Increment the number
         result = num + 1
 
         return render_template(
             "index.html",
+            num=num,
             result=result,
-            num=num
+            error=None
         )
 
     except ValueError:
         return render_template(
             "index.html",
+            num=request.form.get("num", ""),
+            result=None,
             error="Please enter a valid whole number."
         )
 
